@@ -1,0 +1,56 @@
+from pygame import *
+
+
+WIDTH, HEIGHT = 500, 500
+FPS = 60
+speed = 16
+BLUE = (0, 0, 255)
+RED = (255, 0, 0)
+GREEN = (0, 255, 0)
+
+init()
+screen = display.set_mode((WIDTH, HEIGHT))
+display.set_caption("Hollow Knight (but worse)")
+clock = time.Clock()
+
+player = Rect(0, 0, 20, 20)
+player_color = GREEN
+
+running = True
+while running:
+    for e in event.get():
+        if e.type == QUIT:
+            quit()
+    keys = key.get_pressed()
+    if keys[K_a]:
+        player.x -= speed
+    if keys[K_d]:
+        player.x += speed
+    if keys[K_w]:
+        player.y -= speed
+    if keys[K_s]:
+        player.y += speed
+    if keys[K_SPACE]:
+        screen.fill((0, 0, 0))
+    if keys[K_g]:
+        player_color = GREEN
+    if keys[K_r]:
+        player_color = RED
+    if keys[K_b]:
+        player_color = BLUE
+
+
+
+    if player.left < 0:
+        player.left = 0
+    if player.right > WIDTH:
+        player.right = WIDTH
+    if player.top < 0:
+        player.top = 0
+    if player.bottom > HEIGHT:
+        player.bottom = HEIGHT
+
+    draw.rect(screen, player_color, player)
+
+    display.update()
+    clock.tick(FPS)
